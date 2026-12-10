@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Copy saved progress · Exam Prep</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="transfer.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Copy saved progress</h1>
+    <p>Use the browser where you studied on GitHub Pages. Each course can be imported once per account.</p>
+    <fieldset id="course-controls" disabled>
+      <label for="course">Course</label>
+      <select id="course">
+        <option value="">Choose a course</option>
+      </select>
+      <p class="status" id="status" role="status" aria-atomic="true"></p>
+      <div class="actions">
+        <button id="send" type="button" hidden>Send to Exam Prep</button>
+        <button id="download" type="button" disabled>Download progress file</button>
+      </div>
+    </fieldset>
+    <p class="note">This copies study progress. Written work, notes, flags and drafts stay in this browser.</p>
+    <noscript><p>Turn on JavaScript to read your saved progress.</p></noscript>
+  </main>
+</body>
+</html>

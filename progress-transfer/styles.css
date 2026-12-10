@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f7f4;
+  --ink: #1b1d21;
+  --muted: #60646c;
+  --rule: #a0a29b;
+  --accent: #1f3a6b;
+  --on-accent: #fff;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #16181b;
+    --ink: #e6e4df;
+    --muted: #a4a8ae;
+    --rule: #777a80;
+    --accent: #afc1e6;
+    --on-accent: #181d27;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.55 var(--sans);
+}
+
+main {
+  width: min(100%, 42rem);
+  margin-inline: auto;
+  padding: clamp(24px, 6vw, 56px) clamp(16px, 5vw, 32px);
+}
+
+h1 {
+  margin: 0 0 0.6em;
+  font: 400 clamp(2rem, 5vw, 2.8rem)/1.1 "Iowan Old Style", Charter, Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+p { margin: 0 0 1rem; }
+
+fieldset {
+  min-width: 0;
+  padding: 1.15rem 0 0;
+  margin: 1.5rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+label { display: block; font-weight: 600; }
+
+select, button {
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 0.2rem;
+  padding: 0.45rem 0.75rem;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+}
+
+select {
+  width: 100%;
+  margin-top: 0.4rem;
+}
+
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.62; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+#send:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.status { min-height: 1.55em; margin: 0.8rem 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.note { margin-top: 1rem; color: var(--muted); font-size: 0.9rem; }
