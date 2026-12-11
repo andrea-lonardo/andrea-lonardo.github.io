@@ -27,6 +27,11 @@ button?.addEventListener('click', async () => {
 });
 
 if (location.pathname === '/study/return.html') {
+  const showError = message => {
+    document.querySelector('[data-startup-line]')?.setAttribute('hidden', '');
+    status.textContent = message;
+    document.querySelector('[data-startup-error]')?.removeAttribute('hidden');
+  };
   try {
     const ticket = location.hash.slice(1);
     history.replaceState(null, '', location.pathname);
@@ -37,16 +42,16 @@ if (location.pathname === '/study/return.html') {
     if (!response.ok) {
       const problem = await response.json().catch(() => null);
       if (!problem?.error) throw new Error('Sign-in expired');
-      status.textContent = problem.error;
+      showError(problem.error);
     } else {
       const session = await fetch('/study/auth/pages/session');
       if (!session.ok) {
-        status.textContent = 'This browser blocked the Exam Prep session. Try a current version of Safari, Chrome, or Firefox.';
+        showError('This browser blocked the Exam Prep session. Try a current version of Safari, Chrome, or Firefox.');
       } else {
         location.replace('/study/');
       }
     }
   } catch {
-    status.textContent = 'Couldn’t finish sign-in. Return to sign-in and try again.';
+    showError('Couldn’t finish sign-in. Return to sign-in and try again.');
   }
 }

@@ -42,7 +42,21 @@ self.addEventListener('fetch', event => {
   if (localFiles.has(path)) return;
   event.respondWith(forward(event.request, path, url.search).catch(() => {
     if (event.request.mode !== 'navigate') return Response.error();
-    return new Response('<!doctype html><meta charset="utf-8"><title>Exam Prep unavailable</title><h1>Exam Prep unavailable</h1><p>Check your connection, then <a href="">try again</a>.</p>', {
+    const retry = event.request.method === 'POST' ? '/study/' : '';
+    return new Response(`<!doctype html>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Exam Prep unavailable</title>
+      <style>
+        html { background: #f7f7f4; color: #565651; font: 14px/1.5 system-ui, sans-serif; }
+        body { display: grid; min-height: 100vh; margin: 0; place-items: center; text-align: center; }
+        main { padding: 1rem; }
+        a { color: inherit; text-underline-offset: .2em; }
+      </style>
+      <main>
+        <p>Couldn’t reach Exam Prep.</p>
+        <p><a href="${retry}">Try again</a></p>
+      </main>`, {
       status: 503,
       headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }
     });

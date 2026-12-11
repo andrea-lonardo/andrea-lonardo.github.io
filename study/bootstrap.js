@@ -1,26 +1,47 @@
 (async () => {
-  if (!location.pathname.startsWith('/study/')) return;
-  const status = document.getElementById('status');
-  status.textContent = 'Opening courses…';
+  const line = document.querySelector('[data-startup-line]');
+  const error = document.querySelector('[data-startup-error]');
+  const status = document.querySelector('[data-startup-status]') || document.getElementById('status');
+  const showError = message => {
+    line?.setAttribute('hidden', '');
+    if (status) status.textContent = message;
+    error?.removeAttribute('hidden');
+  };
+  if (!location.pathname.startsWith('/study/')) {
+    showError('Page unavailable.');
+    return;
+  }
+
+  const workers = navigator.serviceWorker;
+  if (!workers) {
+    showError('Couldn’t open Exam Prep. Try a current browser.');
+    return;
+  }
+
+  const abort = new AbortController();
+  let timer;
   try {
-    const workers = navigator.serviceWorker;
-    if (!workers) throw new Error('Service workers unavailable');
-    if (workers.controller?.scriptURL === new URL('/study/portal.js', location.origin).href) {
-      status.textContent = 'Refresh this page to reconnect to Exam Prep.';
-      return;
+    const script = new URL('/study/portal.js', location.origin).href;
+    if (workers.controller?.scriptURL !== script) {
+      const connected = new Promise((resolve, reject) => {
+        const check = () => { if (workers.controller?.scriptURL === script) resolve(); };
+        workers.addEventListener('controllerchange', check, { signal: abort.signal });
+        timer = setTimeout(() => reject(new Error('Startup timed out')), 12000);
+        check();
+      });
+      await Promise.all([workers.register(script, { scope: '/study/', updateViaCache: 'none' }), connected]);
     }
-    let timer;
-    try {
-      await Promise.race([
-        workers.register('/study/portal.js', { scope: '/study/', updateViaCache: 'none' })
-          .then(() => workers.ready),
-        new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Startup timed out')), 12000); })
-      ]);
-    } finally {
-      clearTimeout(timer);
-    }
+
+    const retryKey = 'exam-prep.startup-retry';
+    const now = Date.now();
+    const retry = JSON.parse(sessionStorage.getItem(retryKey) || 'null');
+    if (retry?.url === location.href && now - retry.at < 3000) throw new Error('Already retried');
+    sessionStorage.setItem(retryKey, JSON.stringify({ url: location.href, at: now }));
     location.replace(location.href);
   } catch {
-    status.textContent = 'Couldn’t open Exam Prep. Try refreshing in a current browser.';
+    showError('Couldn’t open Exam Prep. Refresh to try again.');
+  } finally {
+    clearTimeout(timer);
+    abort.abort();
   }
 })();

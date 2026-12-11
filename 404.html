@@ -6,15 +6,18 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Exam preparation</title>
-  <link rel="stylesheet" href="/styles.css">
+  <title>course index</title>
+  <link rel="stylesheet" href="/startup.css">
   <script defer src="/study/bootstrap.js"></script>
 </head>
 <body>
   <main>
-    <h1>Exam preparation</h1>
-    <p id="status" role="status">Page unavailable.</p>
-    <p><a href="/study/">Open Exam Prep</a></p>
+    <div class="startup-line" role="progressbar" aria-label="Opening courses" data-startup-line></div>
+    <div data-startup-error hidden>
+      <p role="status" data-startup-status></p>
+      <p><a href="/study/">Open course index</a></p>
+    </div>
+    <noscript><p>Page unavailable. <a href="/study/">Open course index</a>.</p></noscript>
   </main>
 </body>
 </html>
