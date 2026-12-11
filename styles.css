@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
   --paper: #f7f7f4;
-  --ink: #1b1d21;
-  --muted: #60646c;
+  --ink: #1d1d1b;
+  --muted: #60605b;
   --rule: #d6d6d0;
-  --accent: #1f3a6b;
+  --accent: #33332e;
   --serif: "Iowan Old Style", Charter, "Bitstream Charter", Cambria, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --gutter: clamp(16px, 4vw, 24px);

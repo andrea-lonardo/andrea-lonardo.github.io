@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
   --paper: #f7f7f4;
-  --ink: #1b1d21;
-  --muted: #60646c;
+  --ink: #1d1d1b;
+  --muted: #60605b;
   --rule: #a0a29b;
-  --accent: #1f3a6b;
+  --accent: #33332e;
   --on-accent: #fff;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
