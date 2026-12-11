@@ -1,7 +1,6 @@
 const portal = '/study/';
 const backend = 'https://exam-prep-accounting-preview.lonardo-and.workers.dev';
 const localFiles = new Set(['bootstrap.js', 'portal.js', 'google.js', 'return.html']);
-const forwardedHeaders = ['Accept', 'Content-Type'];
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
@@ -9,9 +8,8 @@ self.addEventListener('activate', event => event.waitUntil(self.clients.claim())
 async function forward(request, path, search) {
   const headers = new Headers();
   if (request.method === 'POST') headers.set('X-Exam-Pages', '1');
-  for (const name of forwardedHeaders) {
-    if (request.headers.has(name)) headers.set(name, request.headers.get(name));
-  }
+  if (request.headers.get('Accept') === 'application/json') headers.set('Accept', 'application/json');
+  if (request.headers.has('Content-Type')) headers.set('Content-Type', request.headers.get('Content-Type'));
   const response = await fetch(backend + '/pages/' + path + search, {
     method: request.method,
     headers,
