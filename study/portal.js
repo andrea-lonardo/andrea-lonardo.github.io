@@ -31,7 +31,8 @@ async function forward(request, path, search) {
   for (const name of ['Content-Type', 'Content-Security-Policy', 'Referrer-Policy']) {
     if (response.headers.has(name)) browserHeaders.set(name, response.headers.get(name));
   }
-  return new Response(response.body, { status: response.status, headers: browserHeaders });
+  const noBody = request.method === 'HEAD' || [204, 205, 304].includes(response.status);
+  return new Response(noBody ? null : response.body, { status: response.status, headers: browserHeaders });
 }
 
 self.addEventListener('fetch', event => {
