@@ -9,7 +9,9 @@ async function forward(request, path, search) {
   const headers = new Headers();
   if (request.method === 'POST') headers.set('X-Exam-Pages', '1');
   if (request.headers.get('Accept') === 'application/json') headers.set('Accept', 'application/json');
-  if (request.headers.has('Content-Type')) headers.set('Content-Type', request.headers.get('Content-Type'));
+  for (const name of ['Content-Type', 'X-Exam-Account']) {
+    if (request.headers.has(name)) headers.set(name, request.headers.get(name));
+  }
   const response = await fetch(backend + '/pages/' + path + search, {
     method: request.method,
     headers,
