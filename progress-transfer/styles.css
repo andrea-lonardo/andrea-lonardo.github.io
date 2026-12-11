@@ -9,18 +9,6 @@
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --paper: #16181b;
-    --ink: #e6e4df;
-    --muted: #a4a8ae;
-    --rule: #777a80;
-    --accent: #afc1e6;
-    --on-accent: #181d27;
-  }
-}
-
 * { box-sizing: border-box; }
 
 body {

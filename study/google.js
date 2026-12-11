@@ -40,6 +40,6 @@ if (location.pathname === '/study/return.html') {
       location.replace('/study/');
     }
   } catch {
-    status.textContent = 'Couldn’t finish sign-in. Return to owner sign-in and try again.';
+    status.textContent = 'Couldn’t finish sign-in. Return to sign-in and try again.';
   }
 }

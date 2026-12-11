@@ -10,17 +10,6 @@
   --gutter: clamp(16px, 4vw, 24px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --paper: #16181b;
-    --ink: #e6e4df;
-    --muted: #a4a8ae;
-    --rule: #34373d;
-    --accent: #afc1e6;
-  }
-}
-
 * { box-sizing: border-box; }
 
 body {
